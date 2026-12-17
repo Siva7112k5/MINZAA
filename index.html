@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINZA – Find · Charge · Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup" id="brand-home-btn" role="button" tabindex="0">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="21" r="15" stroke="#16a34a" stroke-width="2.6"/>
+              <path d="M13 24c0-7.5 6.5-12 14-12-1 8-5.5 14-12 14-0.8 0-1.5-0.1-2-0.3Z" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+              <path d="M21 5v5M25 6l-1.5 4M17 6l1.5 4" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">MINZA</div>
+            <div class="brand-tagline">Find &bull; Charge &bull; Go</div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <button type="button" class="dnav-item active" data-tab="home">Home</button>
+          <button type="button" class="dnav-item" data-tab="map">Stations &amp; Map</button>
+          <button type="button" class="dnav-item" data-tab="bookings">My Bookings</button>
+          <button type="button" class="dnav-item" data-tab="more">Account</button>
+        </nav>
+
+        <div class="header-right">
+          <button type="button" class="avatar-btn" id="profile-btn" title="Driver Account" aria-label="Open driver account">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm0 2.1c-3.8 0-7 2-7 4.4 0 .8.6 1.5 1.5 1.5h11c.9 0 1.5-.7 1.5-1.5 0-2.4-3.2-4.4-7-4.4Z"/>
+            </svg>
+            <span class="avatar-label" id="header-driver-name">Driver</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main" id="app-scroll">
+      <!-- TAB 1: HOME -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="hero-pill">Coimbatore Smart EV Network</span>
+            <h1>Find Nearby Charging Stations</h1>
+            <p>Power Your Journey. Drive Electric. Live Green.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 180 118" fill="none">
+              <circle cx="124" cy="36" r="26" fill="#15803d" opacity="0.55"/>
+              <circle cx="152" cy="46" r="22" fill="#166534" opacity="0.55"/>
+              <rect x="128" y="24" width="28" height="72" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+              <rect x="135" y="33" width="14" height="24" rx="3" fill="#0f172a"/>
+              <path d="M143 38l-4 7h4l-1 7 5-8h-4l0-6z" fill="#22c55e"/>
+              <path d="M128 66 C116 66 116 88 104 88" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M16 82 L28 60 C31 53 39 50 50 50 L84 50 C95 50 105 56 112 65 L119 69 C122 71 123 76 122 82 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M36 63 L47 54 L80 54 L92 63 Z" fill="#1e293b"/>
+              <rect x="18" y="78" width="104" height="9" rx="4" fill="#e2e8f0"/>
+              <circle cx="38" cy="87" r="10" fill="#0f172a"/>
+              <circle cx="38" cy="87" r="4.5" fill="#cbd5e1"/>
+              <circle cx="101" cy="87" r="10" fill="#0f172a"/>
+              <circle cx="101" cy="87" r="4.5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Search Input with Clear & Geolocation -->
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input type="text" id="station-search" placeholder="Search nearby stations (Coimbatore, Pollachi, Brookefields)..." aria-label="Search nearby stations">
+          <button type="button" class="clear-search-btn" id="clear-search-btn" title="Clear search" aria-label="Clear search" hidden>&times;</button>
+          <button type="button" class="locate-btn" id="locate-btn" title="Use my GPS location &amp; sort nearest" aria-label="Sort by nearest">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M21.4 2.6a1 1 0 0 0-1.05-.22l-17 6.5a1 1 0 0 0-.04 1.85l6.86 2.86 2.86 6.86a1 1 0 0 0 .92.62h.04a1 1 0 0 0 .91-.66l6.5-17a1 1 0 0 0 0-.81Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="home-workspace">
+          <div class="home-left">
+            <!-- Interactive Mini Map with Zoom Controls -->
+            <div class="mini-map-card" aria-label="Interactive Coimbatore station map">
+              <div class="map-viewport" id="map-viewport">
+                <svg class="map-streets" viewBox="0 0 560 220" preserveAspectRatio="none">
+                  <rect width="560" height="220" fill="#eef3ee"/>
+                  <path d="M0,26 L120,0 L195,58 L60,92 Z" fill="#d9eedb"/>
+                  <path d="M365,140 L560,98 L560,220 L330,220 Z" fill="#d5ecd7"/>
+                  <path d="M-15,205 C115,175 225,188 335,128 C415,85 485,22 575,8" fill="none" stroke="#93c5fd" stroke-width="20" stroke-linecap="round"/>
+                  <path d="M0,72 L560,152" stroke="#ffffff" stroke-width="10"/>
+                  <path d="M135,0 L220,220" stroke="#ffffff" stroke-width="9"/>
+                  <path d="M345,0 L290,220" stroke="#ffffff" stroke-width="8"/>
+                  <path d="M0,156 L560,54" stroke="#ffffff" stroke-width="7"/>
+                </svg>
+
+                <div class="user-dot" id="user-dot" style="left: 50%; top: 52%;" title="Your Location"></div>
+                <div id="mini-map-pins"></div>
+              </div>
+
+              <div class="map-controls">
+                <button type="button" class="map-ctrl-btn" id="zoom-in-btn" title="Zoom in" aria-label="Zoom in">+</button>
+                <button type="button" class="map-ctrl-btn" id="zoom-out-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                <button type="button" class="map-ctrl-btn" id="zoom-reset-btn" title="Reset map" aria-label="Reset map">&#8982;</button>
+              </div>
+            </div>
+
+            <!-- 4 Quick Action Feature Tiles -->
+            <div class="quick-tiles">
+              <button type="button" class="tile-btn" data-action="available">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                    <path d="M13 2L4 14h7l-1 8 10-12h-7V2z"/>
+                  </svg>
+                </span>
+                <span class="tile-label">Check<br>Availability</span>
+              </button>
+
+              <button type="button" class="tile-btn" data-action="prices">
+                <span class="tile-icon">
+                  <span style="font-size:20px;font-weight:800;line-height:1;">&#8377;</span>
+                </span>
+                <span class="tile-label">View<br>Prices</span>
+              </button>
+
+              <button type="button" class="tile-btn" data-action="eco">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21">
+                    <path d="M17 3C10.5 3 5 8.5 5 15c0 2 .6 3.9 1.6 5.4l1.9-1.9C7.8 17.5 7.4 16.3 7.4 15c0-4.4 3.4-8.1 7.8-8.9-1.7 2.8-3.8 5.2-6.4 7.1l1.4 1.6c4.2-2.7 7.1-7 7.8-11.8H17Z"/>
+                  </svg>
+                </span>
+                <span class="tile-label">Eco-<br>Friendly</span>
+              </button>
+
+              <button type="button" class="tile-btn" data-action="fast">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="21" height="21" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3.5 2"/>
+                  </svg>
+                </span>
+                <span class="tile-label">Save<br>Time</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-right">
+            <div class="desktop-section-label">Selected Station</div>
+            <div id="active-station-slot"></div>
+
+            <div class="desktop-nearby-wrap">
+              <div class="desktop-section-label" style="margin-top:14px;">More Nearby Stations</div>
+              <div class="station-list" id="desktop-nearby-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STATIONS & MAP -->
+      <section class="tab-panel" id="tab-map">
+        <div class="panel-heading">
+          <h2>Coimbatore EV Hubs</h2>
+          <div class="panel-controls">
+            <select id="station-sort" class="sort-select" aria-label="Sort stations">
+              <option value="distance">Sort: Nearest</option>
+              <option value="price_asc">Sort: Lowest Price</option>
+              <option value="available_desc">Sort: Most Available</option>
+              <option value="power_desc">Sort: Fastest kW</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-chips" id="connector-filters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="CCS2">CCS2</button>
+          <button type="button" class="chip" data-filter="Type 2">Type 2</button>
+          <button type="button" class="chip" data-filter="CHAdeMO">CHAdeMO</button>
+          <button type="button" class="chip" data-filter="available">Available Now</button>
+        </div>
+        <div class="station-grid" id="all-stations-list"></div>
+      </section>
+
+      <!-- TAB 3: BOOKINGS -->
+      <section class="tab-panel" id="tab-bookings">
+        <div class="panel-heading">
+          <h2>My Bookings</h2>
+          <span class="demo-tag" id="booking-count-pill">0 Active</span>
+        </div>
+
+        <div class="filter-chips" id="booking-filters">
+          <button type="button" class="chip active" data-bfilter="all">All</button>
+          <button type="button" class="chip" data-bfilter="Confirmed">Confirmed</button>
+          <button type="button" class="chip" data-bfilter="Cancelled">Cancelled</button>
+        </div>
+
+        <div class="bookings-grid" id="bookings-list"></div>
+      </section>
+
+      <!-- TAB 4: ACCOUNT & ECO STATS -->
+      <section class="tab-panel" id="tab-more">
+        <div class="panel-heading">
+          <h2>Driver Account &amp; Eco Impact</h2>
+          <span class="demo-tag">Sample Demo Data</span>
+        </div>
+
+        <div class="more-grid">
+          <div class="info-card">
+            <h3>Driver Profile</h3>
+            <form id="driver-profile-form" class="profile-mini-form">
+              <div class="field">
+                <label for="driver-name-input">Full Name</label>
+                <input type="text" id="driver-name-input" required placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="driver-ev-input">EV Model</label>
+                <input type="text" id="driver-ev-input" required placeholder="e.g. Tata Nexon EV Max">
+              </div>
+              <button type="submit" class="btn-book-now" style="border-radius:10px;padding:9px 14px;">Save Driver Details</button>
+            </form>
+          </div>
+
+          <div class="info-card">
+            <h3>MINZA – Find. Charge. Go.</h3>
+            <p>Discover EV charging stations across Coimbatore, compare transparent per-kWh tariffs, check live bay counts, and reserve conflict-free slots.</p>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline-green" id="reset-demo-btn">Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-mini-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-stations">5</div>
+            <div class="mini-stat-lbl">Coimbatore Hubs</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-available">14</div>
+            <div class="mini-stat-lbl">Chargers Free</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-bookings">0</div>
+            <div class="mini-stat-lbl">Active Bookings</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="stat-co2">0 kg</div>
+            <div class="mini-stat-lbl">Est. CO&#8322; Saved</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button type="button" class="bnav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21">
+          <path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="bnav-item" data-tab="map">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/>
+        </svg>
+        <span>Map</span>
+      </button>
+
+      <button type="button" class="bnav-item" data-tab="bookings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21" stroke-linecap="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5"/>
+          <path d="M8 2v4M16 2v4M3 9h18"/>
+        </svg>
+        <span>Bookings</span>
+      </button>
+
+      <button type="button" class="bnav-item" data-tab="more">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21">
+          <path d="M17 3C10.5 3 5 8.5 5 15c0 2 .6 3.9 1.6 5.4l1.9-1.9C7.8 17.5 7.4 16.3 7.4 15c0-4.4 3.4-8.1 7.8-8.9-1.7 2.8-3.8 5.2-6.4 7.1l1.4 1.6c4.2-2.7 7.1-7 7.8-11.8H17Z"/>
+        </svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- Booking Modal -->
+    <div class="sheet-backdrop" id="booking-sheet" aria-hidden="true">
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-station-name">
+        <div class="sheet-header">
+          <div>
+            <span class="demo-tag">Instant Slot Reserve</span>
+            <h3 id="sheet-station-name">Station Name</h3>
+            <p id="sheet-station-meta">Address &middot; Price</p>
+          </div>
+          <button type="button" class="close-sheet" id="close-sheet-btn" aria-label="Close booking dialog">&times;</button>
+        </div>
+
+        <form id="mini-booking-form">
+          <div class="field">
+            <label for="slot-connector">Connector &amp; Speed</label>
+            <select id="slot-connector"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="slot-date">Date</label>
+              <input type="date" id="slot-date" required>
+            </div>
+            <div class="field">
+              <label for="slot-duration">Duration</label>
+              <select id="slot-duration">
+                <option value="30">30 mins</option>
+                <option value="60" selected>1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Select Time Slot <span id="slot-status-hint" style="font-weight:500;color:var(--text-muted);"></span></label>
+            <div class="time-chips" id="time-chips"></div>
+          </div>
+
+          <div class="estimate-box">
+            <span>Estimated Cost (Estimate Only)</span>
+            <strong id="est-cost-text">&#8377;0.00</strong>
+          </div>
+
+          <button type="submit" class="btn-book-confirm" id="confirm-booking-btn">Confirm Charging Slot</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
